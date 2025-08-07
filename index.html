@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>LAKAFÉ VN</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      background-color: #000;
+      color: #fff;
+      font-size: 14px;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .topbar a {
+      color: #fff;
+      text-decoration: none;
+      margin-right: 10px;
+    }
+
+    .topbar a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar i {
+      margin-right: 5px;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .logo a {
+      font-size: 28px;
+      font-weight: bold;
+      text-decoration: none;
+      color: #e60f0f;
+    }
+
+    .logo a span {
+      color: #de1920;
+    }
+
+    .search-box {
+      flex: 1;
+      margin: 0 40px;
+      display: flex;
+    }
+
+    .search-box input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-right: none;
+      border-radius: 4px 0 0 4px;
+      font-size: 14px;
+    }
+
+    .search-box button {
+      padding: 8px 15px;
+      border: 1px solid #ccc;
+      background-color: #bfa67a;
+      color: #fff;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+    }
+
+    .search-box button:hover {
+      background-color: #a68e5a;
+    }
+
+    .cart a {
+      text-decoration: none;
+      color: #3c2f2f;
+    }
+
+    .cart i {
+      margin-right: 5px;
+    }
+
+    /* MENU NGANG */
+    .top-menu {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 20px 0;
+    }
+
+    .top-menu a {
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: bold;
+      color: red;
+      padding: 5px 10px;
+    }
+
+    .top-menu a.active::after {
+      content: "";
+      display: block;
+      width: 100%;
+      height: 3px;
+      margin-top: 5px;
+      background-color: red;
+    }
+
+   /* SIDEBAR */
+.sidebar {
+  width: 250px;
+  font-family: Arial, sans-serif;
+  border: 1px solid #ccc;
+  float: left;
+  margin: 20px 0 0 100px;
+}
+
+.sidebar-header {
+  background-color: #c2a875;
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+}
+
+/* MENU SCROLLABLE */
+.menu {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+/* ITEM CHÍNH */
+.menu-item {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  position: relative;
+  cursor: default;
+  display: flex;
+  align-items: center;
+}
+
+/* ICON MŨI TÊN */
+.menu-item .arrow {
+  color: #c2a875;
+  margin-right: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-block;
+}
+
+/* SUBMENU (ẩn mặc định) */
+.submenu {
+  display: none;
+  padding-left: 30px;
+  list-style-type: disc;
+}
+
+/* ITEM TRONG SUBMENU */
+.submenu-item {
+  padding: 6px 0;
+  color: #444;
+}
+
+/* MỞ SUBMENU khi active */
+.menu-item.active .submenu {
+  display: block;
+}
+
+/* XOAY MŨI TÊN KHI MỞ */
+.arrow.rotated {
+  transform: rotate(90deg);
+}
+
+/* LINK MENU */
+.menu a {
+  color: rgb(0, 0, 0);           /* chữ màu đen */
+  text-decoration: none;        /* bỏ gạch chân */
+  flex: 1;
+}
+
+/* HOVER */
+.menu a:hover {
+  color: #c2a875;               /* màu khi hover */
+}
+
+/* HIỆU ỨNG SẢN PHẨM */
+.product-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+    /* BANNER */
+   .banner-wrapper {
+  margin: 20px auto 20px auto; /* đẩy lên 40px */
+  display: flex;
+  padding-left: 30px;
+}
+
+    #slider {
+      width: 100%;
+      max-width: 850px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+      transition: opacity 0.5s ease;
+    }
+
+    /* TIÊU ĐỀ */
+.section-title {
+  display: inline-block;
+  padding: 14px 36px;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  background: red;
+  border: none;
+  border-radius: 50px;
+  text-align: center;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  top: -5px;
+  margin: 30px auto 10px;
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+}
+
+/* container chung */
+.section-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin: 60px 0 20px;
+}
+
+    /* SẢN PHẨM */
+    .product-wrapper {
+  display: flex;
+  justify-content: center; /* Căn giữa theo chiều ngang */
+  background-color: white;
+  padding: 40px;
+    position: relative;     /* thêm dòng này */
+  top: 100px;  
+}
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+  padding: 20px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  justify-content: center; /* căn giữa khối */
+}
+
+.product-item {
+  text-align: center;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f9f9f9;
+}
+
+.product-item img {
+  width: 130px; /* Tăng kích thước hình */
+  height: auto;
+  margin-bottom: 8px;
+}
+/* Modal giới thiệu */
+#aboutOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+.about-modal {
+  background: #fff;
+  max-width: 600px;
+  width: 100%;
+  border-radius: 12px;
+  padding: 30px 25px;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.about-modal h2 {
+  margin-top: 0;
+  color: #e60f0f;
+  font-size: 28px;
+}
+.about-modal p { margin: 12px 0; }
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+  color: #333;
+}
+.arrow {
+  color: #c2a875;
+  margin-right: 8px;
+  cursor: pointer;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.arrow.rotated {
+  transform: rotate(90deg);
+}
+
+
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div><a href="#"><i class="fas fa-credit-card"></i> Thanh Toán</a> |
+      <a href="#"><i class="fas fa-heart"></i> Yêu Thích</a>
+    </div>
+    <div><i class="fas fa-phone"></i> Hotline: 092.224.8509</div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+<div class="logo"><a href="#">Lakafé <span>VN</span></a></div>
+
+   <form class="search-box" onsubmit="searchProducts(); return false;">
+  <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm..." aria-label="Tìm kiếm sản phẩm">
+  <button type="submit" id="searchBtn" aria-label="Tìm kiếm">
+    <i class="fas fa-search"></i>
+  </button>
+</form>
+    <div class="cart">
+      <a href="#"><i class="fas fa-shopping-cart"></i> Giỏ hàng (0)</a>
+    </div>
+  </div>
+
+  <!-- MENU NGANG -->
+  <nav class="top-menu">
+    <a href="#">Trang chủ</a>
+<a href="#" id="about-link">Giới thiệu</a>
+    <a href="#">Sản phẩm</a>
+    <a href="#">Khuyến mãi</a>
+    <a href="#">Liên hệ</a>
+  </nav>
+
+  <!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-header">☰ Menu</div>
+  <div class="menu">
+    <div class="menu-item">
+      <span class="arrow">»</span><a href="milktea.html">Milk Tea</a>
+    </div>
+    <div class="menu-item">
+      <span class="arrow">»</span><a href="matcha.html">Matcha</a>
+    </div>
+    <div class="menu-item">
+      <span class="arrow">»</span><a href="coffee.html">Coffee</a>
+    </div>
+    <div class="menu-item">
+      <span class="arrow">»</span><a href="soda.html">Soda</a>
+    </div>
+    <div class="menu-item">
+      <span class="arrow">»</span><a href="fruit-tea.html">Fruit Tea</a>
+    </div>
+    <div class="menu-item">
+      <span class="arrow">»</span><a href="cacao.html">CaCao</a>
+    </div>
+<div class="menu-item">
+      <span class="arrow">»</span><a href="houjicha.html">Houjicha</a>
+    </div>
+  </div>
+</div>
+  <!-- BANNER -->
+  <div class="banner-wrapper">
+    <img id="slider" src="hinh4.png" alt="Banner">
+  </div>
+  <!-- SCRIPT -->
+  <script>
+    const images = ["hinh4.png", "hinh3.png"];
+    let index = 0;
+    function updateImage() {
+      const img = document.getElementById("slider");
+      img.style.opacity = 0;
+      setTimeout(() => {
+        img.src = images[index];
+        img.style.opacity = 1;
+      }, 300);
+    }
+    function nextImage() {
+      index = (index + 1) % images.length;
+      updateImage();
+    }
+    setInterval(nextImage, 3000);
+  </script>
+  <script>
+  document.querySelectorAll('.menu-item.has-submenu').forEach(item => {
+    item.addEventListener('click', () => {
+      item.classList.toggle('active'); // Hiện/ẩn submenu
+      const arrow = item.querySelector('.arrow');
+      arrow.classList.toggle('rotated'); // Xoay mũi tên
+    });
+  });
+</script>
+<script>
+  function searchProducts() {
+    const keyword = document.getElementById("searchInput").value.toLowerCase();
+    const products = document.querySelectorAll(".product-item");
+    let found = 0;
+
+    products.forEach(product => {
+      const name = product.getAttribute("data-name").toLowerCase();
+      if (name.includes(keyword)) {
+        product.style.display = "";
+        found++;
+      } else {
+        product.style.display = "none";
+      }
+    });
+
+    const message = document.getElementById("noResultsMessage");
+    if (found === 0) {
+      message.style.display = "block";
+    } else {
+      message.style.display = "none";
+    }
+  }
+  
+</script>
+<!-- GIỚI THIỆU (MODAL) -->
+<div id="aboutOverlay" style="display:none;">
+  <div class="about-modal">
+    <button class="close-btn" aria-label="Đóng">&times;</button>
+    <h2>Giới thiệu Lakafé VN</h2>
+    <p>Chào mừng bạn đến với <strong>Lakafé VN</strong> – nơi hội tụ hương vị trà sữa...</p>
+    <div style="margin-top:12px;">
+      <p><strong>Địa chỉ:</strong><br>
+        209/C3 Ấp Đức Long 3, Xã Gia Tân 2, Huyện Thống Nhất,<br>
+        Tỉnh Đồng Nai, Vietnam
+      </p>
+      <p><strong>Hotline:</strong> <a href="tel:0922248509">092 224 85 09</a><br>
+         <strong>Email:</strong> <a href="mailto:lakafevn@gmail.com">lakafevn@gmail.com</a></p>
+      <p><strong>Chỉ đường:</strong><br>
+        <a href="https://maps.app.goo.gl/dGcKYaMz2VQ5yhEA9?g_st=com.google.maps.preview.copy" target="_blank" rel="noopener noreferrer">Xem trên bản đồ </a>
+      </p>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const aboutLink = document.getElementById("about-link");
+    const overlay = document.getElementById("aboutOverlay");
+    const closeBtn = document.querySelector(".close-btn");
+
+    if (aboutLink) {
+      aboutLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        overlay.style.display = "flex";
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        overlay.style.display = "none";
+      });
+    }
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) {
+        overlay.style.display = "none";
+      }
+    });
+  });
+</script>
+</div>
+
+<!-- POPUP TỰ ĐỘNG HIỆN -->
+<div id="popup-gioi-thieu" style="display:none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+background-color: white; padding: 20px; border-radius: 12px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); z-index: 9999; max-width: 400px; width: 90%;">
+  <span style="position: absolute; top: 10px; right: 14px; cursor: pointer; font-weight: bold;" onclick="document.getElementById('popup-gioi-thieu').style.display='none'">×</span>
+  <h2 style="text-align: center;">Giới thiệu về LAKAFE</h2>
+  <p style="margin-top: 10px;">Chúng tôi là LAKAFE, một thương hiệu chuyên cung cấp cà phê chất lượng cao với phong cách phục vụ hiện đại và thân thiện.</p>
+  <p><b>Địa chỉ:</b> 209/C3, Gia Tân 2, Thống Nhất, Đồng Nai</p>
+  <p><b>Email:</b> <a href="mailto:lakafevn@gmail.com">lakafevn@gmail.com</a></p>
+
+  <!-- Google Maps -->
+  <iframe 
+  src="https://www.google.com/maps?q=209/C3+Gia+T%C3%A2n+2+Th%E1%BB%91ng+Nh%E1%BA%A5t+%C4%90%E1%BB%93ng+Nai&output=embed" 
+  width="100%" 
+  height="300" 
+  style="border:0; border-radius: 10px;" 
+  allowfullscreen="" 
+  loading="lazy">
+</iframe>
+
+  <!-- Mạng xã hội -->
+  <div style="margin-top: 15px;">
+    <b>Kết nối với chúng tôi:</b><br>
+    <a href="https://www.facebook.com/profile.php?id=61576261451041" target="_blank">
+      <i class="fab fa-facebook" style="font-size: 20px; color:#3b5998; margin-right: 8px;"></i>
+    </a>
+  </div>
+</div>
+
+<script>
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      var popup = document.getElementById("popup-gioi-thieu");
+      if (popup) popup.style.display = "block";
+    }, 3000);
+  });
+</script>
+</body>
+</html>
